@@ -1,3 +1,56 @@
 {
- "name": "permurand", "version": "1.1.0"
+  "name": "permurand",
+  "version": "1.3.0",
+  "description": "CSPRNG utilities with per-input HKDF keys and 64-bit Feistel permutation (TypeScript).",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/permurand.ts --format esm,cjs --dts --out-dir dist --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:fuzz": "vitest run tests/fuzz.test.ts",
+    "bench": "tsx benchmarks/permurand.bench.ts",
+    "release": "semantic-release"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/npm": "^11.0.3",
+    "@types/node": "^20.11.30",
+    "fast-check": "^3.18.0",
+    "semantic-release": "^23.0.0",
+    "tsup": "^8.0.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourname/permurand.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "feistel",
+    "random",
+    "hkdf",
+    "hmac",
+    "aes-gcm",
+    "typescript"
+  ]
 }
